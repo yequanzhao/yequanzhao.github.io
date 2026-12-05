@@ -91,9 +91,10 @@ p{margin:0 0 12px;max-width:68ch}
 .theme .shot{display:block;background:#fff;border:1px solid var(--line);border-radius:4px;max-width:100%;overflow:hidden;padding:6px;box-sizing:border-box}
 .theme .shot img{width:80%;height:auto;display:block;margin-inline:auto}
 @media (max-width:560px){.theme .shot img{width:100%}}
-.theme .shot.duo{display:flex;align-items:flex-end;gap:16px}
-.theme .shot.duo img{width:auto;min-width:0;margin:0}
-@media (max-width:560px){.theme .shot.duo{flex-direction:column;align-items:stretch}.theme .shot.duo img{width:100%}}
+.theme .shot.fura>picture,.theme .shot.fura>picture img{display:block;width:100%;margin:0}
+.theme .shot.fura .duo{display:flex;align-items:flex-end;gap:16px;margin-top:14px}
+.theme .shot.fura .duo img{width:auto;min-width:0;margin:0}
+@media (max-width:560px){.theme .shot.fura .duo{flex-direction:column;align-items:stretch}.theme .shot.fura .duo img{width:100%}}
 .theme p b{color:var(--ink);font-weight:600}
 .theme .go{font-family:var(--f-mono);font-size:var(--s-xs);margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
 .apps{list-style:none;margin:4px 0 14px;padding:0;display:flex;flex-direction:column;gap:8px;max-width:72ch}
@@ -194,9 +195,9 @@ footer .in{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:18px
 
       <div class="themes">
         <article class="theme">
-          <a class="shot duo" href="https://yequanzhao.github.io/FuRA/" target="_blank" rel="noopener"><img src="images/fura_delta.png" style="flex:1.998" width="2162" height="1082" alt="Accuracy gain of FuRA over Full FT: +1.4 SFT, +1.0 RLVR, +1.1 VLM; +2.5 over QLoRA at 4-bit LLaMA-3-70B" loading="lazy"><img src="images/fura_rl_7b.png" style="flex:1.733" width="1840" height="1062" alt="GRPO on Qwen2.5-7B: FuRA reaches the best Full FT accuracy with 3.3x fewer updates" loading="lazy"></a>
+          <a class="shot fura" href="https://yequanzhao.github.io/FuRA/" target="_blank" rel="noopener"><picture><source media="(max-width:560px)" srcset="images/fura_method_stack.png" width="1000" height="905"><img src="images/fura_method.png" width="2000" height="471" alt="FuRA in three steps: SVD each column block W_k into frozen L_k and trainable S_k, R_k; train with a frozen dense MVM plus a small trainable BMM; merge back into a dense W' after training" loading="lazy"></picture><span class="duo"><img src="images/fura_delta.png" style="flex:1.998" width="2162" height="1082" alt="Accuracy gain of FuRA over Full FT: +1.4 SFT, +1.0 RLVR, +1.1 VLM; +2.5 over QLoRA at 4-bit LLaMA-3-70B" loading="lazy"><img src="images/fura_rl_7b.png" style="flex:1.733" width="1840" height="1062" alt="GRPO on Qwen2.5-7B: FuRA reaches the best Full FT accuracy with 3.3x fewer updates" loading="lazy"></span></a>
           <h4>FuRA: full-rank PEFT</h4>
-          <p><b>TL;DR</b> <b>LoRA-level cost, Full-FT-level performance</b> (+1.37 over Full FT on LLaMA-3-8B). Each layer is factored as W = L·S·R with L fixed to the pretrained SVD basis; training only S and R gives full-rank, spectrally preconditioned updates.</p>
+          <p><b>TL;DR</b> <b>LoRA-level cost, full-rank update, Full-FT-level performance.</b></p>
           <div class="go"><a href="https://arxiv.org/abs/2605.22869" target="_blank" rel="noopener">NeurIPS 2026 →</a> · <a href="https://yequanzhao.github.io/FuRA/" target="_blank" rel="noopener">Project page →</a></div>
         </article>
         <article class="theme">
