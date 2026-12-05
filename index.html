@@ -191,7 +191,7 @@ footer .in{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:18px
 
       <div class="themes">
         <article class="theme">
-          <a class="shot" href="https://yequanzhao.github.io/FuRA/" target="_blank" rel="noopener"><img src="images/fura.jpg" alt="FuRA in three steps: SVD each column block W_k into frozen L_k and trainable S_k, R_k; train with a frozen dense MVM plus a small trainable BMM; merge back into a dense W' after training" loading="lazy"></a>
+          <a class="shot" href="https://yequanzhao.github.io/FuRA/" target="_blank" rel="noopener"><img src="images/fura.jpg" alt="(a) Accuracy gain of FuRA over Full FT: +1.4 SFT, +1.0 RLVR, +1.1 VLM; +2.5 over QLoRA at 4-bit 70B. (b) GRPO on Qwen2.5-7B: FuRA reaches the best Full FT accuracy with 3.3x fewer updates" loading="lazy"></a>
           <h4>FuRA: full-rank PEFT</h4>
           <p><b>TL;DR</b> <b>LoRA-level cost, Full-FT-level performance</b> (+1.37 over Full FT on LLaMA-3-8B). Each layer is factored as W = L·S·R with L fixed to the pretrained SVD basis; training only S and R gives full-rank, spectrally preconditioned updates.</p>
           <div class="go"><a href="https://arxiv.org/abs/2605.22869" target="_blank" rel="noopener">NeurIPS 2026 →</a> · <a href="https://yequanzhao.github.io/FuRA/" target="_blank" rel="noopener">Project page →</a></div>
