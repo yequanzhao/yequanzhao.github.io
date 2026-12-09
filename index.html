@@ -84,7 +84,7 @@ p{margin:0 0 12px;max-width:68ch}
 .callout{background:var(--gold-soft);border-left:3px solid var(--gold);padding:10px 14px;font-size:var(--s-sm);max-width:68ch;margin-top:6px}
 
 /* research themes */
-.themes{display:flex;flex-direction:column;gap:16px;margin-top:20px}
+.themes{display:flex;flex-direction:column;gap:16px}
 .theme p{max-width:none}
 .theme{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .theme h4{margin:0;font-family:var(--f-display);font-size:1.05rem;font-weight:600;line-height:1.3}
@@ -157,8 +157,9 @@ footer .in{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:18px
     <a class="brand" href="#top">Yequan Zhao</a>
     <nav class="nav" aria-label="Sections">
       <a href="#about">About</a>
-      <a href="#news">News</a>
       <a href="#experience">Experience</a>
+      <a href="#research">Research</a>
+      <a href="#news">News</a>
       <a href="#publications">Publications</a>
       <a href="#awards">Awards</a>
       <a class="cv" href="cv/Yequan_Zhao_CV.pdf" target="_blank" rel="noopener">CV [PDF]</a>
@@ -187,15 +188,36 @@ footer .in{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:18px
   <main>
     <section id="about">
       <h2>About</h2>
-      <p class="lead">I am a Ph.D. student in ECE at UC Santa Barbara, advised by <a href="https://web.ece.ucsb.edu/~zhengzhang/" target="_blank" rel="noopener">Prof. Zheng Zhang</a>. I work on memory- and energy-efficient training.</p>
+      <p class="lead">I am a Ph.D. student in ECE at UC Santa Barbara, advised by <a href="https://web.ece.ucsb.edu/~zhengzhang/" target="_blank" rel="noopener">Prof. Zheng Zhang</a>. I work on memory- and energy-efficient training. Recent highlights: <a href="https://arxiv.org/abs/2605.22869" target="_blank" rel="noopener"><b>FuRA</b></a> (<span class="hl">NeurIPS 2026</span>), a full-rank PEFT method that matches full fine-tuning at LoRA-level cost, and <a href="https://arxiv.org/abs/2604.09967" target="_blank" rel="noopener"><b>Muon²</b></a> (<span class="hl">EMNLP 2026 Oral</span>), which boosts the Muon optimizer with adaptive second-moment preconditioning.</p>
       <p>My core direction is <b>back-propagation-free (BP-free) training</b>: gradients are estimated from forward passes alone (zeroth-order optimization), which makes <b>on-device training a plug-in over an inference accelerator</b>: a training engine needs little more than the inference engine already on the chip. I apply it to:</p>
       <ul class="apps">
         <li><span class="app">MCU</span><span>Full-model quantized training on microcontrollers with 256 KB–1 MB SRAM. <a href="https://doi.org/10.1145/3745772" target="_blank" rel="noopener">Poor Man's Training on MCUs</a> (TODAES 2025)</span></li>
         <li><span class="app">LLM</span><span>Low-bit (INT8/INT4) zeroth-order fine-tuning of large language models. <a href="https://arxiv.org/abs/2502.12346" target="_blank" rel="noopener">QuZO</a> (EMNLP 2025)</span></li>
         <li><span class="app">Optical</span><span>On-chip training of physics-informed neural networks on silicon photonics. <a href="https://doi.org/10.1145/3837864" target="_blank" rel="noopener">Scalable BP-free Optical PINN</a> (TODAES 2026) · <a href="https://doi.org/10.1364/OFC.2025.W3D.4" target="_blank" rel="noopener">On-chip PDE solver demo</a> (OFC 2025)</span></li>
       </ul>
-      <p>I also work on efficient LLM fine-tuning and optimizers (<a href="https://arxiv.org/abs/2605.22869" target="_blank" rel="noopener">FuRA</a>, <a href="https://arxiv.org/abs/2604.09967" target="_blank" rel="noopener">Muon²</a>), and have interned at Amazon Lab126 and Hewlett Packard Labs.</p>
+    </section>
 
+    <section id="experience">
+      <h2>Education &amp; Experience</h2>
+      <div class="cols">
+        <div>
+          <h3>Industry</h3>
+          <ul class="tl">
+            <li><span class="when">2026.06 – 2026.09</span><span class="what">Applied Scientist Intern · Amazon Lab126</span><span class="detail">Efficient mixture-of-experts serving on edge GPUs. Mentors: Sankalp Dayal, Tong Qin.</span></li>
+            <li><span class="when">2025.06 – 2025.09</span><span class="what">Applied Scientist Intern · Amazon Lab126</span><span class="detail">LLM compression via tensor decomposition and knowledge distillation. Mentors: Sankalp Dayal, Tong Qin.</span></li>
+            <li><span class="when">2024.07 – 2024.09</span><span class="what">Research Associate Intern · Hewlett Packard Enterprise</span><span class="detail">Large-scale Integrated Photonics Lab. Optical neural PDE solver via on-chip PINN training. Mentors: Dr. Xian Xiao, Dr. Geza Kurczveil.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Education</h3>
+          <ul class="tl">
+            <li><span class="when">2023.09 – present</span><span class="what">Ph.D., Electrical &amp; Computer Engineering</span><span class="where">University of California, Santa Barbara</span><span class="detail">Advisor: Prof. Zheng Zhang · GPA 3.96/4.0</span></li>          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="research">
+      <h2>Selected Research</h2>
       <div class="themes">
         <article class="theme">
           <a class="shot fura" href="https://yequanzhao.github.io/FuRA/" target="_blank" rel="noopener"><picture><source media="(max-width:560px)" srcset="images/fura_method_stack.png" width="1000" height="905"><img src="images/fura_method.png" width="2000" height="471" alt="FuRA in three steps: SVD each column block W_k into frozen L_k and trainable S_k, R_k; train with a frozen dense MVM plus a small trainable BMM; merge back into a dense W' after training" loading="lazy"></picture><span class="duo"><img src="images/fura_delta.png" style="flex:1.998" width="2162" height="1082" alt="Accuracy gain of FuRA over Full FT: +1.4 SFT, +1.0 RLVR, +1.1 VLM; +2.5 over QLoRA at 4-bit LLaMA-3-70B" loading="lazy"><img src="images/fura_rl_7b.png" style="flex:1.733" width="1840" height="1062" alt="GRPO on Qwen2.5-7B: FuRA reaches the best Full FT accuracy with 3.3x fewer updates" loading="lazy"></span></a>
@@ -232,25 +254,6 @@ footer .in{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:18px
         <li><time>2024.07</time><span>💼 Joined HPE Large-scale Integrated Photonics Lab as a Research Associate Intern.</span></li>
         <li><time>2023.09</time><span>🎓 Started my Ph.D. at UC Santa Barbara.</span></li>
       </ul>
-    </section>
-
-    <section id="experience">
-      <h2>Education &amp; Experience</h2>
-      <div class="cols">
-        <div>
-          <h3>Industry</h3>
-          <ul class="tl">
-            <li><span class="when">2026.06 – 2026.09</span><span class="what">Applied Scientist Intern · Amazon Lab126</span><span class="detail">Efficient mixture-of-experts serving on edge GPUs. Mentors: Sankalp Dayal, Tong Qin.</span></li>
-            <li><span class="when">2025.06 – 2025.09</span><span class="what">Applied Scientist Intern · Amazon Lab126</span><span class="detail">LLM compression via tensor decomposition and knowledge distillation. Mentors: Sankalp Dayal, Tong Qin.</span></li>
-            <li><span class="when">2024.07 – 2024.09</span><span class="what">Research Associate Intern · Hewlett Packard Enterprise</span><span class="detail">Large-scale Integrated Photonics Lab. Optical neural PDE solver via on-chip PINN training. Mentors: Dr. Xian Xiao, Dr. Geza Kurczveil.</span></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Education</h3>
-          <ul class="tl">
-            <li><span class="when">2023.09 – present</span><span class="what">Ph.D., Electrical &amp; Computer Engineering</span><span class="where">University of California, Santa Barbara</span><span class="detail">Advisor: Prof. Zheng Zhang · GPA 3.96/4.0</span></li>          </ul>
-        </div>
-      </div>
     </section>
 
     <section id="publications">
